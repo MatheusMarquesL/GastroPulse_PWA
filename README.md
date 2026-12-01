@@ -12,3 +12,7 @@ PWA instalável para descobrir pratos de restaurantes próximos e fazer pedidos 
 | Andrey | APIs Nativas & CRUD (IndexedDB, câmera, geolocalização, cadastro) |
 | Airton | Interface & Animações (design system, View Transitions, tilt 3D, pull-to-refresh) |
 | Pedro | Freemium & Documentação (planos Free/PRO, tela de pedidos, README) |
+
+
+# Link
+https://matheusmarquesl.github.io/GastroPulse_PWA/
