@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GastroPulse — Gourmet & Delivery</title>
+  <meta name="description" content="Descoberta gastronômica hiperlocal e pedidos rápidos. Funciona offline.">
+  <meta name="theme-color" content="#14110f">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="img/icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GastroPulse">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/idb-core.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#view">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/vitrine" aria-label="GastroPulse — início">
+      <svg viewBox="0 0 40 40" aria-hidden="true" class="brand-mark">
+        <circle cx="20" cy="20" r="18" fill="#f3e7d4"/><circle cx="20" cy="20" r="13.5" fill="#e5d6bf"/>
+        <path d="M8 20h7l3-8 4 16 3-10 2 2h5" fill="none" stroke="#ff6b2c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Gastro<b>Pulse</b></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="net-pill" id="net-pill" hidden>Offline</span>
+      <button class="btn-ghost" id="install-btn" hidden>Instalar</button>
+      <button class="plan-badge" id="plan-badge" data-plan="free" aria-haspopup="dialog">Free</button>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="Navegação principal">
+    <a href="#/vitrine" data-tab="vitrine">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Vitrine</span>
+    </a>
+    <a href="#/pedidos" data-tab="pedidos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0"/></svg>
+      <span>Pedidos</span>
+      <i class="tab-count" id="cart-count" hidden>0</i>
+    </a>
+    <a href="#/cardapio" data-tab="cardapio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6M9 18h3"/></svg>
+      <span>Cardápio</span>
+    </a>
+  </nav>
+
+  <main id="view" tabindex="-1"></main>
+
+  <dialog class="sheet pro-modal" id="pro-modal" aria-labelledby="pro-title">
+    <form method="dialog" class="sheet-inner">
+      <button class="sheet-close" value="cancel" aria-label="Fechar">✕</button>
+      <div class="pro-hero" aria-hidden="true">
+        <span class="pro-ring"></span>
+        <span class="pro-ticket">PASS</span>
+      </div>
+      <h2 id="pro-title">GastroPulse <em>Pass</em></h2>
+      <p class="muted" id="pro-reason">Desbloqueie a experiência completa.</p>
+      <table class="compare">
+        <thead><tr><th></th><th>Free</th><th class="gold">PRO</th></tr></thead>
+        <tbody>
+          <tr><td>Carrossel e cardápio básico</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Cupons Relâmpago por dia</td><td>2</td><td>Ilimitado</td></tr>
+          <tr><td>Zoom HD / Degustação 360°</td><td>—</td><td>✓</td></tr>
+          <tr><td>Tabela nutricional e alérgenos</td><td>—</td><td>✓</td></tr>
+          <tr><td>Prioridade na fila de preparo</td><td>—</td><td>✓</td></tr>
+        </tbody>
+      </table>
+      <p class="price"><strong>R$ 14,90</strong>/mês <span class="muted">· cancele quando quiser</span></p>
+      <button class="btn btn-gold" id="pro-activate" value="activate">Ativar GastroPulse Pass</button>
+      <button class="btn btn-ghost-light" id="pro-cancel" value="downgrade" hidden>Voltar ao plano Free</button>
+      <p class="fineprint">Assinatura simulada para fins acadêmicos — nenhum pagamento é processado.</p>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>
