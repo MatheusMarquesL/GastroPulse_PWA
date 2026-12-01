@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protótipo & Design System · GastroPulse</title>
+  <meta name="theme-color" content="#14110f">
+  <link rel="icon" href="../img/icons/favicon-32.png">
+  <link rel="stylesheet" href="../css/app.css">
+  <style>
+    body { padding: 0 20px 80px; }
+    .doc { max-width: 1120px; margin: 0 auto; }
+    .doc > header { padding: 48px 0 24px; border-bottom: 1px solid var(--line); }
+    .doc > header h1 { font-size: clamp(34px, 6vw, 56px); }
+    .doc > header p { color: var(--muted); max-width: 680px; }
+    .doc nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .doc nav a { text-decoration: none; }
+    .doc section { padding: 56px 0 8px; }
+    .doc h2 { font-size: 32px; margin-bottom: 8px; }
+    .doc h3 { font-size: 20px; margin: 28px 0 12px; }
+    .lead { color: var(--muted); max-width: 720px; margin: 0 0 24px; }
+    .phones { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 12px; }
+    figure { margin: 0; flex: none; }
+    figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; }
+    .phone { width: 230px; border-radius: 30px; padding: 8px; background: #000; border: 1px solid #333; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+    .phone img { border-radius: 22px; width: 100%; height: auto; }
+    .phone.live { width: 300px; height: 620px; overflow: hidden; }
+    .phone.live iframe { width: 390px; height: 806px; border: 0; border-radius: 22px; transform: scale(.728); transform-origin: 0 0; background: var(--bg); }
+    .vs .phone.live { width: 100%; max-width: 270px; height: 560px; }
+    .vs .phone.live iframe { transform: scale(.65); }
+    .live-desk { height: 570px; }
+    .live-desk iframe { width: 1280px; height: 800px; border: 0; transform: scale(.68); transform-origin: 0 0; }
+    @media (max-width: 900px) { .live-desk { display: none; } }
+    .browser { border-radius: 12px; overflow: hidden; border: 1px solid #333; background: #000; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+    .browser::before { content: "● ● ●"; display: block; padding: 6px 12px; font-size: 10px; letter-spacing: 2px; color: #555; background: #1b1b1b; }
+    .browser img { width: 100%; height: auto; }
+    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 560px; }
+    .vs .phone { width: 100%; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .08em; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); margin-bottom: 8px; }
+    .tag.gold { background: linear-gradient(135deg, #f4cf7f, var(--gold)); color: #2a1a05; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+    .sw { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
+    .sw i { display: block; height: 64px; }
+    .sw p { margin: 0; padding: 8px 10px; font-size: 12px; }
+    .sw code { color: var(--muted); }
+    .type-row { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .type-row small { width: 140px; flex: none; color: var(--faint); font-size: 12px; }
+    .tokens { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .tokens td, .tokens th { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    .tokens code { color: var(--accent); }
+    .demo { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 20px; border-radius: 16px; border: 1px dashed var(--line); background: var(--bg-2); }
+    .demo-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .space-bar { height: 14px; background: var(--accent); border-radius: 4px; }
+    .flow svg { width: 100%; height: auto; background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; }
+    .flow text { fill: var(--text); font: 600 13px var(--font-ui); }
+    .flow .sub { fill: var(--muted); font-weight: 400; font-size: 11px; }
+    .flow .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+    .flow .box.main { stroke: var(--accent); }
+    .flow .box.pro { stroke: var(--gold); }
+    .flow .box.off { stroke: #6b5a2a; stroke-dasharray: 5 4; }
+    .flow .arr { stroke: var(--muted); stroke-width: 1.6; fill: none; marker-end: url(#ah); }
+    .flow .arr.gold { stroke: var(--gold); }
+    .flow .lbl { fill: var(--faint); font-size: 11px; font-weight: 600; }
+    .note { font-size: 13px; color: var(--muted); }
+    ul.rules li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <p class="eyebrow">Prova N2 · Programação para Dispositivos Móveis</p>
+    <h1>GastroPulse — Protótipo & Design System</h1>
+    <p>Protótipo de alta fidelidade construído direto no código (sem Figma): os prints abaixo são do próprio app rodando, e os componentes desta página usam o mesmo <code>css/app.css</code> do PWA.</p>
+    <nav>
+      <a class="chip" href="#fluxo">1 · Fluxo</a>
+      <a class="chip" href="#plataformas">2 · Mobile × Desktop</a>
+      <a class="chip" href="#freepro">3 · Free × PRO</a>
+      <a class="chip" href="#ds">4 · Design System</a>
+      <a class="chip" href="#motion">5 · Motion</a>
+      <a class="chip" href="../">Abrir o app →</a>
+    </nav>
+  </header>
+
+  <section id="fluxo" class="flow">
+    <h2>1 · Fluxo de navegação</h2>
+    <p class="lead">SPA com 3 visões principais na tabbar (no desktop vira uma barra lateral). Laranja = telas principais · dourado = pontos de conversão para o PRO · tracejado = caminho offline.</p>
+    <svg viewBox="0 0 1100 520" role="img" aria-label="Diagrama do fluxo de navegação do GastroPulse">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b5a491"/></marker></defs>
+
+      <rect class="box main" x="30" y="40" width="200" height="74" rx="14"/>
+      <text x="48" y="70">Tela 1 · Vitrine</text><text class="sub" x="48" y="92">restaurantes próximos · carrossel</text>
+      <rect class="box" x="30" y="170" width="200" height="64" rx="14"/>
+      <text x="48" y="198">Cupons Relâmpago</text><text class="sub" x="48" y="218">Free: 2/dia · PRO: ilimitado</text>
+      <rect class="box" x="290" y="40" width="210" height="74" rx="14"/>
+      <text x="308" y="70">Detalhe do prato</text><text class="sub" x="308" y="92">View Transition da foto</text>
+      <rect class="box pro" x="290" y="170" width="210" height="64" rx="14"/>
+      <text x="308" y="198">Zoom HD · Lupa · 360°</text><text class="sub" x="308" y="218">bloqueado no Free</text>
+      <rect class="box pro" x="290" y="270" width="210" height="64" rx="14"/>
+      <text x="308" y="298">Tabela nutricional</text><text class="sub" x="308" y="318">blur + cadeado no Free</text>
+      <rect class="box pro" x="30" y="380" width="470" height="70" rx="14"/>
+      <text x="48" y="410">Modal de Assinatura PRO (GastroPulse Pass)</text><text class="sub" x="48" y="432">comparativo Free × PRO → ativa e desbloqueia na hora</text>
+
+      <path class="arr" d="M230 77H290"/><path class="arr" d="M290 92H230"/>
+      <text class="lbl" x="238" y="70">toque</text>
+      <path class="arr" d="M130 114V170"/>
+      <path class="arr" d="M395 114V170"/>
+      <path class="arr gold" d="M395 234V270"/>
+      <path class="arr gold" d="M290 302C250 302 250 380 250 380"/>
+      <path class="arr gold" d="M500 202C540 202 540 415 500 415"/>
+      <path class="arr gold" d="M130 234V380"/>
+      <text class="lbl" x="138" y="320">3º cupom</text>
+
+      <rect class="box main" x="600" y="40" width="220" height="74" rx="14"/>
+      <text x="618" y="70">Tela 2 · Meus Pedidos</text><text class="sub" x="618" y="92">sacola · fila · histórico</text>
+      <path class="arr" d="M500 60C550 60 560 60 600 60"/><text class="lbl" x="506" y="40">Adicionar à sacola</text>
+      <rect class="box" x="600" y="170" width="220" height="64" rx="14"/>
+      <text x="618" y="198">Enviar pedido (online)</text><text class="sub" x="618" y="218">POST api/pedidos → protocolo</text>
+      <rect class="box off" x="860" y="170" width="210" height="64" rx="14"/>
+      <text x="878" y="198">Outbox (offline)</text><text class="sub" x="878" y="218">IndexedDB · "Aguardando"</text>
+      <rect class="box" x="600" y="290" width="220" height="64" rx="14"/>
+      <text x="618" y="318">Fila em tempo real</text><text class="sub" x="618" y="338">recebido → preparo → entrega</text>
+      <rect class="box" x="860" y="290" width="210" height="64" rx="14"/>
+      <text x="878" y="318">Notificação local</text><text class="sub" x="878" y="338">"Saiu para entrega! 🛵"</text>
+      <path class="arr" d="M710 114V170"/><path class="arr" d="M710 234V290"/>
+      <path class="arr" d="M820 202H860"/><text class="lbl" x="812" y="164">sem rede</text>
+      <path class="arr" d="M965 234C965 270 830 270 820 300"/><text class="lbl" x="880" y="262">Background Sync</text>
+      <path class="arr" d="M820 322H860"/>
+
+      <rect class="box main" x="600" y="400" width="220" height="74" rx="14"/>
+      <text x="618" y="430">Tela 3 · Cardápio (CRUD)</text><text class="sub" x="618" y="452">restaurantes + pratos ligados</text>
+      <rect class="box" x="860" y="400" width="210" height="74" rx="14"/>
+      <text x="878" y="430">Formulário + Câmera</text><text class="sub" x="878" y="452">canvas → WebP comprimido</text>
+      <path class="arr" d="M820 437H860"/><path class="arr" d="M860 455H820"/>
+      <text class="lbl" x="826" y="490">salvar → aparece na Vitrine</text>
+    </svg>
+  </section>
+
+  <section id="plataformas">
+    <h2>2 · Versão mobile × desktop</h2>
+    <p class="lead">Mobile-first. Até 899 px: tabbar inferior com área segura (<code>env(safe-area-inset-bottom)</code>), cards em 1 coluna e sheets que sobem de baixo. A partir de 900 px: barra lateral, grade fluida (<code>auto-fill, minmax(240px, 1fr)</code>) e modais centralizados. As molduras abaixo carregam o app de verdade e podem ser usadas.</p>
+    <h3>Mobile (390 × 844)</h3>
+    <div class="phones">
+      <figure><div class="phone live"><iframe src="../#/vitrine" title="Vitrine no celular" loading="lazy"></iframe></div><figcaption>Vitrine</figcaption></figure>
+      <figure><div class="phone live"><iframe src="../#/pedidos" title="Pedidos no celular" loading="lazy"></iframe></div><figcaption>Meus Pedidos</figcaption></figure>
+      <figure><div class="phone live"><iframe src="../#/cardapio" title="Cardápio no celular" loading="lazy"></iframe></div><figcaption>Gestão do Cardápio</figcaption></figure>
+    </div>
+    <h3>Desktop (1280 × 800)</h3>
+    <div class="browser live-desk"><iframe src="../#/vitrine" title="Vitrine no desktop" loading="lazy"></iframe></div>
+  </section>
+
+  <section id="freepro">
+    <h2>3 · Comparativo Free × PRO</h2>
+    <p class="lead">O PRO é sempre mostrado como algo que <em>falta</em> no contexto em que o usuário está, nunca como banner genérico. Cada bloqueio leva ao mesmo modal, que explica o motivo daquele bloqueio.</p>
+    <div class="two">
+      <div>
+        <table class="compare" style="font-size:15px">
+          <thead><tr><th>Recurso</th><th>Free</th><th class="gold">PRO</th></tr></thead>
+          <tbody>
+            <tr><td>Carrossel, cardápio básico, tempo de preparo</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Cupons Relâmpago</td><td>2 por dia</td><td>Ilimitado</td></tr>
+            <tr><td>Zoom HD · Lupa 3× · Degustação 360°</td><td>🔒</td><td>✓</td></tr>
+            <tr><td>Tabela nutricional & alérgenos</td><td>blur + 🔒</td><td>✓</td></tr>
+            <tr><td>Prioridade na fila de preparo</td><td>—</td><td>1º na fila</td></tr>
+          </tbody>
+        </table>
+        <h3>Gatilhos do Modal PRO</h3>
+        <ul class="rules">
+          <li>Toque no selo <span class="plan-badge" style="pointer-events:none">Free</span> do topo.</li>
+          <li>Toque no cadeado da tabela nutricional.</li>
+          <li>Toque em "Zoom HD · 360°" no detalhe (ativando, o zoom abre direto).</li>
+          <li>3º resgate de cupom no dia (vibração de erro + card treme + toast "Ver PRO").</li>
+        </ul>
+      </div>
+      <div class="vs">
+        <figure><span class="tag">FREE</span><div class="phone live"><iframe src="../?preview=free#/prato/seed-ramen" title="Detalhe no plano Free" loading="lazy"></iframe></div></figure>
+        <figure><span class="tag gold">PRO</span><div class="phone live"><iframe src="../?preview=pro#/prato/seed-ramen" title="Detalhe no plano PRO" loading="lazy"></iframe></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="ds">
+    <h2>4 · Design System</h2>
+    <p class="lead">Conceito: <strong>"mesa de restaurante à noite"</strong> — fundo café-escuro que faz a comida brilhar, louça creme, páprica como cor de ação e dourado reservado ao PRO. Todos os valores são <em>custom properties</em> em <code>:root</code>.</p>
+
+    <h3>Cores</h3>
+    <div class="swatches">
+      <div class="sw"><i style="background:var(--bg)"></i><p>Fundo<br><code>--bg #14110f</code></p></div>
+      <div class="sw"><i style="background:var(--surface)"></i><p>Superfície<br><code>--surface #241f1b</code></p></div>
+      <div class="sw"><i style="background:var(--surface-2)"></i><p>Superfície 2<br><code>--surface-2 #2e2823</code></p></div>
+      <div class="sw"><i style="background:var(--line)"></i><p>Linha<br><code>--line #3a322b</code></p></div>
+      <div class="sw"><i style="background:var(--text)"></i><p>Texto / louça<br><code>--text #f6ecdd</code></p></div>
+      <div class="sw"><i style="background:var(--muted)"></i><p>Texto secundário<br><code>--muted #b5a491</code></p></div>
+      <div class="sw"><i style="background:var(--accent)"></i><p>Ação (páprica)<br><code>--accent #ff6b2c</code></p></div>
+      <div class="sw"><i style="background:var(--gold)"></i><p>PRO (dourado)<br><code>--gold #e8b04b</code></p></div>
+      <div class="sw"><i style="background:var(--ok)"></i><p>Sucesso / distância<br><code>--ok #6fcf8e</code></p></div>
+      <div class="sw"><i style="background:var(--danger)"></i><p>Erro<br><code>--danger #ff5a5f</code></p></div>
+    </div>
+
+    <h3>Tipografia</h3>
+    <p class="note">Fontes do sistema (zero download, zero FOIT/CLS): serifada para títulos (tom de menu de restaurante), sans para interface.</p>
+    <div class="type-row"><small>Display · 40px</small><h1 style="font-size:40px">O que vai ser hoje?</h1></div>
+    <div class="type-row"><small>Título seção · 22px</small><h2 style="font-size:22px;margin:0">Cupons Relâmpago</h2></div>
+    <div class="type-row"><small>Card · 19px serif</small><span class="card-title">Chipa Quentinha</span></div>
+    <div class="type-row"><small>Eyebrow · 12px caps</small><span class="eyebrow" style="margin:0">Flash Food · perto de você</span></div>
+    <div class="type-row"><small>Corpo · 16px</small><span>Torta salgada de milho, queijo e cebola, assada até dourar.</span></div>
+    <div class="type-row"><small>Legenda · 13px</small><span class="muted" style="font-size:13px">Point do Açaí · 1,1 km</span></div>
+
+    <h3>Espaçamento, raio e movimento</h3>
+    <div class="two">
+      <table class="tokens">
+        <tr><th>Token</th><th>Valor</th><th></th></tr>
+        <tr><td><code>--s1</code></td><td>4px</td><td><div class="space-bar" style="width:4px"></div></td></tr>
+        <tr><td><code>--s2</code></td><td>8px</td><td><div class="space-bar" style="width:8px"></div></td></tr>
+        <tr><td><code>--s3</code></td><td>12px</td><td><div class="space-bar" style="width:12px"></div></td></tr>
+        <tr><td><code>--s4</code></td><td>16px</td><td><div class="space-bar" style="width:16px"></div></td></tr>
+        <tr><td><code>--s5</code></td><td>24px</td><td><div class="space-bar" style="width:24px"></div></td></tr>
+        <tr><td><code>--s6</code></td><td>32px</td><td><div class="space-bar" style="width:32px"></div></td></tr>
+        <tr><td><code>--s7</code></td><td>48px</td><td><div class="space-bar" style="width:48px"></div></td></tr>
+      </table>
+      <table class="tokens">
+        <tr><th>Token</th><th>Valor</th><th>Uso</th></tr>
+        <tr><td><code>--r-sm / md / lg</code></td><td>10 / 16 / 24px</td><td>inputs / blocos / cards</td></tr>
+        <tr><td><code>--r-pill</code></td><td>999px</td><td>botões, chips</td></tr>
+        <tr><td><code>--dur-1</code></td><td>120ms</td><td>toque (<code>:active</code>)</td></tr>
+        <tr><td><code>--dur-2</code></td><td>220ms</td><td>fades, saídas</td></tr>
+        <tr><td><code>--dur-3</code></td><td>380ms</td><td>entradas, sheets</td></tr>
+        <tr><td><code>--ease-out</code></td><td>cubic-bezier(.2,.8,.2,1)</td><td>padrão</td></tr>
+        <tr><td><code>--ease-spring</code></td><td>cubic-bezier(.34,1.56,.64,1)</td><td>confirmações</td></tr>
+        <tr><td>Área de toque</td><td>≥ 44px</td><td>botões e ícones</td></tr>
+      </table>
+    </div>
+
+    <h3>Componentes (ao vivo)</h3>
+    <div class="demo">
+      <button class="btn">Adicionar · R$ 54,90</button>
+      <button class="btn btn-secondary">Usar localização</button>
+      <button class="btn btn-gold" style="width:auto">Ativar GastroPulse Pass</button>
+      <button class="icon-btn" aria-label="Favoritar" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      <span class="plan-badge">Free</span>
+      <span class="plan-badge" data-plan="pro">PRO</span>
+      <button class="chip" aria-pressed="true">Todos</button>
+      <button class="chip" aria-pressed="false">Regional</button>
+      <span class="pill">⏱ 15 min</span>
+      <span class="pill dist">1,1 km</span>
+    </div>
+    <h3>Card com tilt 3D, skeleton e cupom</h3>
+    <p class="note">Passe o cursor (ou o dedo) sobre o card. O skeleton ao lado tem exatamente o mesmo tamanho — por isso a troca não causa layout shift.</p>
+    <div class="demo-cards">
+      <article class="card" data-tilt>
+        <a class="card-3d" href="../#/prato/seed-chipa">
+          <div class="card-media"><img src="../img/pratos/chipa.webp" alt="" width="400" height="300"><span class="badge-tag">⏱ 15 min</span></div>
+          <div class="card-body"><h3 class="card-title" style="margin:0">Chipa Quentinha</h3><p class="card-sub">Casa da Chipa</p><div class="card-meta"><span class="price">R$ 12,00</span><span class="pill dist">0,9 km</span></div></div>
+          <span class="card-glare"></span>
+        </a>
+      </article>
+      <div class="skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line mid"></div><div class="sk-line short"></div></div>
+      <div style="display:grid;align-content:start;gap:12px">
+        <div class="coupon"><span class="coupon-off">-15%</span><div><h3>Relâmpago 15%</h3><p>Em qualquer prato regional</p><button class="btn">Resgatar</button></div></div>
+        <div class="coupon redeemed"><span class="coupon-off">-20%</span><div><h3>Jantar a dois</h3><p>Pedidos acima de R$ 80</p><span class="pill dist">✓ Resgatado</span></div></div>
+        <div class="toast" style="animation:none">Cupom resgatado! <button>Ver</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="motion">
+    <h2>5 · Princípios de motion</h2>
+    <ul class="rules">
+      <li><strong>Só compositor:</strong> anima apenas <code>transform</code> e <code>opacity</code>. Sombras e blur são estáticos e revelados por <code>opacity</code>.</li>
+      <li><strong>Continuidade:</strong> o prato é o mesmo objeto do card ao detalhe (View Transition compartilhada, fallback FLIP).</li>
+      <li><strong>Resposta em &lt; 100 ms:</strong> ripple no <code>pointerdown</code>, <code>scale(.96)</code> no <code>:active</code>, vibração curta.</li>
+      <li><strong>Física leve:</strong> resistência elástica no pull-to-refresh, mola (<code>--ease-spring</code>) só em confirmações.</li>
+      <li><strong>Respeito ao usuário:</strong> <code>prefers-reduced-motion</code> desliga tilt, shimmer e transições.</li>
+    </ul>
+  </section>
+</div>
+<script type="module">
+  import { initTilt } from '../js/effects.js';
+  initTilt(document);
+</script>
+</body>
+</html>
