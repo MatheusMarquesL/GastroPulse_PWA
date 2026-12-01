@@ -1,0 +1,232 @@
+{
+  "versao": 6,
+  "atualizadoEm": "2026-11-30T15:00:00-04:00",
+  "restaurantes": [
+    {
+      "id": "rest-chipa",
+      "nome": "Casa da Chipa",
+      "categoria": "Regional",
+      "endereco": "Rua das Palmeiras, 120 - Centro, Aquidauana - MS",
+      "lat": -20.4692,
+      "lng": -55.7891
+    },
+    {
+      "id": "rest-comitiva",
+      "nome": "Comitiva Pantaneira",
+      "categoria": "Regional",
+      "endereco": "Av. Beira Rio, 455 - Centro, Aquidauana - MS",
+      "lat": -20.4745,
+      "lng": -55.784
+    },
+    {
+      "id": "rest-forno",
+      "nome": "Forno da Praça",
+      "categoria": "Pizzaria",
+      "endereco": "Praça Central, 30 - Centro, Aquidauana - MS",
+      "lat": -20.4668,
+      "lng": -55.7869
+    },
+    {
+      "id": "rest-lamen",
+      "nome": "Lamen Nakama",
+      "categoria": "Japonesa",
+      "endereco": "Rua dos Ipês, 218 - Centro, Aquidauana - MS",
+      "lat": -20.473,
+      "lng": -55.7928
+    },
+    {
+      "id": "rest-burger",
+      "nome": "Burger da Ponte",
+      "categoria": "Hamburgueria",
+      "endereco": "Rua do Porto, 77 - Centro, Aquidauana - MS",
+      "lat": -20.4651,
+      "lng": -55.7942
+    },
+    {
+      "id": "rest-acai",
+      "nome": "Point do Açaí",
+      "categoria": "Sobremesas",
+      "endereco": "Rua das Flores, 340 - Centro, Aquidauana - MS",
+      "lat": -20.4719,
+      "lng": -55.7856
+    }
+  ],
+  "pratos": [
+    {
+      "id": "seed-chipa",
+      "nome": "Chipa Quentinha",
+      "categoria": "Regional",
+      "preco": 12.0,
+      "tempoPreparo": 15,
+      "restauranteId": "rest-chipa",
+      "foto": "img/pratos/chipa.webp",
+      "fotoCredito": "https://commons.wikimedia.org/wiki/File:Chipa_paraguaya_reci%C3%A9n_horneada.jpg",
+      "descricao": "Chipa assada na hora com polvilho, queijo meia cura e ovos. Vem com 6 unidades.",
+      "nutricao": {
+        "kcal": 420,
+        "proteinas": 14,
+        "carboidratos": 52,
+        "gorduras": 18,
+        "sodio": 610
+      },
+      "alergenos": [
+        "Lactose",
+        "Ovo"
+      ]
+    },
+    {
+      "id": "seed-sopa",
+      "nome": "Sopa Paraguaia",
+      "categoria": "Regional",
+      "preco": 16.0,
+      "tempoPreparo": 10,
+      "restauranteId": "rest-chipa",
+      "foto": "img/pratos/sopa.webp",
+      "fotoCredito": "https://commons.wikimedia.org/wiki/File:Sopa_paraguaya_%28servida_en_tabla_de_madera%29.jpg",
+      "descricao": "Torta salgada de milho, queijo e cebola, assada até dourar. Porção generosa.",
+      "nutricao": {
+        "kcal": 380,
+        "proteinas": 13,
+        "carboidratos": 34,
+        "gorduras": 21,
+        "sodio": 540
+      },
+      "alergenos": [
+        "Lactose",
+        "Ovo"
+      ]
+    },
+    {
+      "id": "seed-carreteiro",
+      "nome": "Arroz Carreteiro",
+      "categoria": "Regional",
+      "preco": 38.0,
+      "tempoPreparo": 25,
+      "restauranteId": "rest-comitiva",
+      "foto": "img/pratos/carreteiro.webp",
+      "fotoCredito": "https://commons.wikimedia.org/wiki/File:Arroz_carreteiro.jpg",
+      "descricao": "Arroz com carne seca desfiada, linguiça, cebola e cheiro-verde, do jeito das comitivas pantaneiras.",
+      "nutricao": {
+        "kcal": 690,
+        "proteinas": 36,
+        "carboidratos": 72,
+        "gorduras": 27,
+        "sodio": 1480
+      },
+      "alergenos": []
+    },
+    {
+      "id": "seed-margherita",
+      "nome": "Pizza Margherita",
+      "categoria": "Pizzas",
+      "preco": 62.0,
+      "tempoPreparo": 15,
+      "restauranteId": "rest-forno",
+      "foto": "img/pratos/margherita.webp",
+      "fotoCredito": "https://commons.wikimedia.org/wiki/File:Pizza_Margherita_in_Naples_2015.JPG",
+      "descricao": "Massa de fermentação natural 48h, tomate pelado, muçarela de búfala e manjericão fresco.",
+      "nutricao": {
+        "kcal": 880,
+        "proteinas": 34,
+        "carboidratos": 112,
+        "gorduras": 30,
+        "sodio": 1560
+      },
+      "alergenos": [
+        "Glúten",
+        "Lactose"
+      ]
+    },
+    {
+      "id": "seed-ramen",
+      "nome": "Tonkotsu Ramen",
+      "categoria": "Asiática",
+      "preco": 54.9,
+      "tempoPreparo": 20,
+      "restauranteId": "rest-lamen",
+      "foto": "img/pratos/ramen.webp",
+      "fotoCredito": "https://commons.wikimedia.org/wiki/File:Tonkotsu_ramen_ichiran.jpg",
+      "descricao": "Caldo de porco cozido por 18h, chashu, ovo ajitama, cebolinha e lamen artesanal.",
+      "nutricao": {
+        "kcal": 760,
+        "proteinas": 38,
+        "carboidratos": 78,
+        "gorduras": 31,
+        "sodio": 2100
+      },
+      "alergenos": [
+        "Glúten",
+        "Ovo",
+        "Soja"
+      ]
+    },
+    {
+      "id": "seed-tsukemen",
+      "nome": "Tsukemen",
+      "categoria": "Asiática",
+      "preco": 58.9,
+      "tempoPreparo": 18,
+      "restauranteId": "rest-lamen",
+      "foto": "img/pratos/tsukemen.webp",
+      "fotoCredito": "https://commons.wikimedia.org/wiki/File:Tsukemen_at_a_Tokyo_restaurant.jpg",
+      "descricao": "Lamen grosso servido frio ao lado de um caldo concentrado e quente para mergulhar, com chashu e ovo.",
+      "nutricao": {
+        "kcal": 820,
+        "proteinas": 36,
+        "carboidratos": 104,
+        "gorduras": 26,
+        "sodio": 2300
+      },
+      "alergenos": [
+        "Glúten",
+        "Ovo",
+        "Soja"
+      ]
+    },
+    {
+      "id": "seed-burger",
+      "nome": "Burger Artesanal",
+      "categoria": "Lanches",
+      "preco": 46.0,
+      "tempoPreparo": 18,
+      "restauranteId": "rest-burger",
+      "foto": "img/pratos/burger.webp",
+      "fotoCredito": "https://commons.wikimedia.org/wiki/File:RedDot_Burger.jpg",
+      "descricao": "Blend de costela 180g, queijo cheddar, alface, tomate e maionese da casa no pão brioche.",
+      "nutricao": {
+        "kcal": 910,
+        "proteinas": 44,
+        "carboidratos": 52,
+        "gorduras": 58,
+        "sodio": 1320
+      },
+      "alergenos": [
+        "Glúten",
+        "Lactose",
+        "Ovo"
+      ]
+    },
+    {
+      "id": "seed-acai",
+      "nome": "Açaí na Tigela",
+      "categoria": "Sobremesas",
+      "preco": 28.0,
+      "tempoPreparo": 6,
+      "restauranteId": "rest-acai",
+      "foto": "img/pratos/acai.webp",
+      "fotoCredito": "https://commons.wikimedia.org/wiki/File:A%C3%A7a%C3%AD_bowl_%286469934187%29.jpg",
+      "descricao": "Açaí grosso batido na hora, banana, granola da casa e leite em pó.",
+      "nutricao": {
+        "kcal": 470,
+        "proteinas": 7,
+        "carboidratos": 74,
+        "gorduras": 16,
+        "sodio": 60
+      },
+      "alergenos": [
+        "Lactose",
+        "Castanhas"
+      ]
+    }
+  ]
+}
