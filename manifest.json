@@ -1,0 +1,90 @@
+{
+  "id": "./",
+  "name": "GastroPulse — Gourmet & Delivery",
+  "short_name": "GastroPulse",
+  "description": "Descoberta gastronômica hiperlocal e pedidos rápidos (Flash Food), offline-first.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "orientation": "portrait",
+  "background_color": "#14110f",
+  "theme_color": "#14110f",
+  "categories": [
+    "food",
+    "lifestyle",
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "img/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "img/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Meus Pedidos",
+      "short_name": "Pedidos",
+      "description": "Acompanhar a fila em tempo real",
+      "url": "./#/pedidos",
+      "icons": [
+        {
+          "src": "img/icons/shortcut-cart.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Cupons Relâmpago",
+      "short_name": "Cupons",
+      "description": "Resgatar cupons do dia",
+      "url": "./#/vitrine?cupons=1",
+      "icons": [
+        {
+          "src": "img/icons/shortcut-ticket.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Cadastrar Prato",
+      "short_name": "Novo prato",
+      "description": "Abrir o cadastro com a câmera",
+      "url": "./#/cardapio?novo=1",
+      "icons": [
+        {
+          "src": "img/icons/shortcut-plus.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
